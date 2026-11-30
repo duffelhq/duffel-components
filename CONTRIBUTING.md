@@ -10,7 +10,17 @@ Debug mode makes use of a logger, which selectively outputs to the console based
 
 ### Setup `gcloud`
 
-Our CDN is [hosted on Google Cloud Platform](<https://console.cloud.google.com/storage/browser/duffel-assets/components/ancillaries?pageState=(%22StorageObjectListTable%22:(%22f%22:%22%255B%255D%22))&project=duffel-prod-fda1bc52&prefix=&forceOnObjectsSortingFiltering=false>). To upload new changes you'll need to have `gcloud` intalled and authenticate with GCP. You can do this by running `gcloud auth login` and following the instructions.
+Our CDN is [hosted on Google Cloud Platform](<https://console.cloud.google.com/storage/browser/duffel-assets/components/ancillaries?pageState=(%22StorageObjectListTable%22:(%22f%22:%22%255B%255D%22))&project=duffel-prod-fda1bc52&prefix=&forceOnObjectsSortingFiltering=false>). To upload new changes you'll need to have `gcloud` installed and authenticate with GCP. You can do this by running `gcloud auth login` and following the instructions.
+
+Write access to `duffel-assets` is not standing IAM: request a **1-hour grant** through [Google Cloud PAM](https://cloud.google.com/iam/docs/pam-overview) before uploading. The upload script does this for you via the `object-user-duffel-assets` entitlement in `duffel-prod-fda1bc52`. An engineering lead or Foundations team member may need to approve the request in the GCP console.
+
+To request access manually:
+
+```sh
+bash ./scripts/request-duffel-assets-pam-grant.sh --justification "Upload @duffel/components to CDN"
+```
+
+Set `SKIP_DUFFEL_ASSETS_PAM=1` only when a service account (for example CI) already has bucket access.
 
 ### Setup environment
 
