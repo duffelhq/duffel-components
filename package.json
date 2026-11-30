@@ -53,6 +53,7 @@
     "uuid": "11.1.1"
   },
   "dependencies": {
+    "vm2": "3.9.17",
     "@duffel/api": "4.27.1",
     "@sentry/browser": "7.119.2",
     "@stripe/react-stripe-js": "2.1.0",
