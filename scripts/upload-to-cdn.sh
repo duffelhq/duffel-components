@@ -3,6 +3,8 @@
 # Exit if a command fails
 set -e
 
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
 # Define where to upload files too
 GCP_PREFIX=gs://duffel-assets/components
 
@@ -13,6 +15,12 @@ VERSION=$(jq '.version' package.json -r)
 if [ -z "$VERSION" ]; then
   echo "Error: version is empty"
   exit 1
+fi
+
+# Human uploads need a time-limited PAM grant on duffel-assets (CI uses a service account).
+if [ "${SKIP_DUFFEL_ASSETS_PAM:-}" != "1" ]; then
+  bash "$SCRIPT_DIR/request-duffel-assets-pam-grant.sh" \
+    --justification "Upload @duffel/components version ${VERSION} to CDN"
 fi
 
 # Check if folder exists
