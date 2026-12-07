@@ -28,7 +28,7 @@ const FullRefundPolicy: React.FC<{
     label="Fully refundable"
   >
     You may cancel for free before{" "}
-    {getDateString(before, "mediumWithTimeAndTimezone")}. You will be receive a
+    {getDateString(before, "mediumWithTimeAndTimezone")}. You will receive a
     full refund of {moneyStringFormatter(currency)(+refundAmount)}.
   </Policy>
 );
@@ -45,7 +45,7 @@ const PartialRefundPolicy: React.FC<{
     >
       If you cancel before{" "}
       {getDateString(cancellationTimeline.before, "mediumWithTimeAndTimezone")},
-      you will be receive a partial refund of{" "}
+      you will receive a partial refund of{" "}
       {moneyStringFormatter(cancellationTimeline.currency)(
         +cancellationTimeline.refund_amount,
       )}
@@ -59,7 +59,7 @@ const PartialRefundPolicy: React.FC<{
 };
 
 const OnlyNoRefundPolicy: React.FC = () => (
-  <Policy label="Non refundable" iconName="close" iconColor="--PINK-700">
+  <Policy label="Non-refundable" iconName="close" iconColor="--PINK-700">
     You have chosen a non-refundable rate. If you cancel this booking, you will
     not receive any refund.
   </Policy>
@@ -70,8 +70,8 @@ const NoRefundPolicy: React.FC<{
 }> = ({ afterDate }) => {
   return (
     <Policy label="No refund" iconName="close" iconColor="--PINK-700">
-      From the {getDateString(afterDate, "mediumWithTimeAndTimezone")} onwards,
-      you won&apos;t be able to get any refund for cancelling this booking.
+      From {getDateString(afterDate, "mediumWithTimeAndTimezone")} onwards, you
+      will not receive a refund for cancelling this booking.
     </Policy>
   );
 };
