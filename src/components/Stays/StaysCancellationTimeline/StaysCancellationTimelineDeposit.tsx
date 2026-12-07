@@ -53,9 +53,9 @@ const PartialRefundPolicy: React.FC<{
 
 const OnlyNoRefundPolicy: React.FC = () => {
   return (
-    <Policy label="Non refundable" iconName="close" iconColor="--PINK-700">
-      Your deposit is non-refundable. If you cancel this booking, you will not
-      be refunded your deposit.
+    <Policy label="Non-refundable" iconName="close" iconColor="--PINK-700">
+      Your deposit is non-refundable. If you cancel this booking, your deposit
+      will not be refunded.
     </Policy>
   );
 };
@@ -66,13 +66,13 @@ const NoRefundPolicy: React.FC<{
 }> = ({ afterDate, hasFreeCancellation }) => {
   return (
     <Policy
-      label="Deposit non refundable"
+      label="Deposit non-refundable"
       iconName="close"
       iconColor="--PINK-700"
     >
-      From the {getDateString(afterDate, "mediumWithTimeAndTimezone")} onwards,{" "}
+      From {getDateString(afterDate, "mediumWithTimeAndTimezone")} onwards,{" "}
       {hasFreeCancellation
-        ? "you will not be refunded your deposit if you cancel."
+        ? "your deposit will not be refunded if you cancel."
         : "your deposit will not be refunded and full payment will be required."}
     </Policy>
   );
