@@ -1932,7 +1932,7 @@ __metadata:
     "@storybook/addon-interactions": "npm:8.6.18"
     "@storybook/addon-links": "npm:8.6.18"
     "@storybook/addon-webpack5-compiler-swc": "npm:1.0.6"
-    "@storybook/blocks": "npm:8.6.18"
+    "@storybook/blocks": "npm:8.6.19"
     "@storybook/react": "npm:8.6.18"
     "@storybook/react-webpack5": "npm:8.6.18"
     "@storybook/test": "npm:8.6.18"
@@ -3468,6 +3468,25 @@ __metadata:
     react-dom:
       optional: true
   checksum: 10c0/865285530b5b0a49c5dfa27c478b127026ca90af2a28eab98a8bf516c266c3d222a06bb5f1edd1ad07a38ddd53138bdf754721896fd3ebf887ac45f247d7a005
+  languageName: node
+  linkType: hard
+
+"@storybook/blocks@npm:8.6.19":
+  version: 8.6.19
+  resolution: "@storybook/blocks@npm:8.6.19"
+  dependencies:
+    "@storybook/icons": "npm:^1.2.12"
+    ts-dedent: "npm:^2.0.0"
+  peerDependencies:
+    react: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
+    react-dom: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
+    storybook: ^8.6.19
+  peerDependenciesMeta:
+    react:
+      optional: true
+    react-dom:
+      optional: true
+  checksum: 10c0/22abc6642e4bc99f611d5b151607af3bacc184cb17e635269cc791f0a4debd59262c6a65cb70d58c0abe6352dc9a11728a8b96a2cd5679470b0fb52f76e0333b
   languageName: node
   linkType: hard
 
