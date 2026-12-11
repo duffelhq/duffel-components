@@ -1937,7 +1937,7 @@ __metadata:
     "@storybook/react-webpack5": "npm:8.6.18"
     "@storybook/test": "npm:8.6.18"
     "@storybook/types": "npm:8.6.18"
-    "@stripe/react-stripe-js": "npm:2.1.0"
+    "@stripe/react-stripe-js": "npm:7.0.1"
     "@stripe/stripe-js": "npm:1.54.2"
     "@testing-library/react": "npm:14.3.1"
     "@types/jest": "npm:30.0.0"
@@ -3971,16 +3971,16 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@stripe/react-stripe-js@npm:2.1.0":
-  version: 2.1.0
-  resolution: "@stripe/react-stripe-js@npm:2.1.0"
+"@stripe/react-stripe-js@npm:7.0.1":
+  version: 7.0.1
+  resolution: "@stripe/react-stripe-js@npm:7.0.1"
   dependencies:
     prop-types: "npm:^15.7.2"
   peerDependencies:
-    "@stripe/stripe-js": ^1.44.1
-    react: ^16.8.0 || ^17.0.0 || ^18.0.0
-    react-dom: ^16.8.0 || ^17.0.0 || ^18.0.0
-  checksum: 10c0/af254114d2d5df0c3b86e165cf9fa0e55dac864e5ac914343a4bf22b14ee4c7e2c79f7403ef188ddb58caac298f80889603795b2a549dd4ca303e0f71a193b16
+    "@stripe/stripe-js": ">=10.0.0 <11.0.0"
+    react: ">=16.8.0 <20.0.0"
+    react-dom: ">=16.8.0 <20.0.0"
+  checksum: 10c0/27f95f489793b4968ed1e1dc775afad05f85a978c2b0c71093d3d6b48080c504ed7f138af7bd8c506f2de4e7baa4a6b46aad534910e43f39ab1f5964487d391f
   languageName: node
   linkType: hard
 
