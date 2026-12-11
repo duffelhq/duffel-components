@@ -86,7 +86,7 @@
     "@storybook/addon-webpack5-compiler-swc": "1.0.6",
     "@storybook/blocks": "8.6.19",
     "@storybook/react": "8.6.18",
-    "@storybook/react-webpack5": "8.6.18",
+    "@storybook/react-webpack5": "10.6.7",
     "@storybook/test": "8.6.18",
     "@storybook/types": "8.6.18",
     "@testing-library/react": "14.3.1",
