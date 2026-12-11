@@ -85,6 +85,7 @@ export const DuffelCardForm = React.forwardRef<
     // Register event listeners to the window to listen to messages from the iframe.
     React.useEffect(() => {
       const iFrameEventListener = getIFrameEventListener(iFrameURL, {
+        iFrameReference,
         postMessageWithStyles: () => {
           postMessageWithStyles(iFrameReference, iFrameURL, styles);
         },
