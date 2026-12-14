@@ -1,6 +1,8 @@
+import type { RefObject } from "react";
 import { DuffelCardFormProps } from "./types";
 
 type Inputs = {
+  iFrameReference: RefObject<HTMLIFrameElement>;
   setIFrameHeight: (height: number) => void;
   postMessageWithStyles: () => void;
 } & Pick<
@@ -17,6 +19,7 @@ type Inputs = {
 export function getIFrameEventListener(
   iFrameURL: URL,
   {
+    iFrameReference,
     postMessageWithStyles,
     setIFrameHeight,
     onValidateSuccess,
@@ -29,8 +32,11 @@ export function getIFrameEventListener(
   }: Inputs,
 ) {
   return function iFrameEventListener(event: MessageEvent) {
+    const iFrameWindow = iFrameReference.current?.contentWindow;
     if (
-      !iFrameURL.origin?.startsWith(event.origin) ||
+      event.origin !== iFrameURL.origin ||
+      !iFrameWindow ||
+      event.source !== iFrameWindow ||
       !event.data ||
       !event.data.type
     ) {
