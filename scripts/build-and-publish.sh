@@ -14,6 +14,8 @@ if [[ "$@" == *"--help"* ]]; then
     exit 0
 fi
 
+set -euo pipefail
+
 # Check if this is a canary release
 IS_CANARY=false
 if [[ "$@" == *"--canary"* ]]; then
