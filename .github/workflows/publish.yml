@@ -1,0 +1,83 @@
+name: Publish
+
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: publish-${{ github.workflow }}-${{ github.event.workflow_run.head_sha }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    name: Publish @duffel/components
+    runs-on: ubuntu-latest
+    if: >
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'push'
+    timeout-minutes: 30
+    env:
+      PUPPETEER_SKIP_DOWNLOAD: "true"
+      SENTRYCLI_SKIP_DOWNLOAD: "1"
+      SKIP_DUFFEL_ASSETS_PAM: "1"
+      DUFFEL_API_URL: https://api.duffel.com
+      COMPONENT_CDN: https://assets.duffel.com/components
+      SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
+      NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+    steps:
+      - name: Check out release commit
+        uses: actions/checkout@v7.0.1
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+          fetch-depth: 2
+
+      - name: Check whether package.json changed
+        id: package
+        run: |
+          if git diff --name-only HEAD^ HEAD | grep -qx package.json; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Stop when package.json is unchanged
+        if: steps.package.outputs.changed != 'true'
+        run: echo "package.json did not change; skipping publish."
+
+      - name: Set up Node.js
+        if: steps.package.outputs.changed == 'true'
+        uses: actions/setup-node@v7.1.0
+        with:
+          node-version-file: .tool-versions
+          cache: yarn
+          cache-dependency-path: yarn.lock
+          registry-url: https://registry.npmjs.org
+
+      - name: Enable Corepack
+        if: steps.package.outputs.changed == 'true'
+        run: corepack enable
+
+      - name: Install dependencies
+        if: steps.package.outputs.changed == 'true'
+        run: yarn install --immutable
+
+      - name: Authenticate to Google Cloud
+        if: steps.package.outputs.changed == 'true'
+        uses: google-github-actions/auth@v2.1.13
+        with:
+          workload_identity_provider: ${{ secrets.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ secrets.GCP_SERVICE_ACCOUNT }}
+
+      - name: Set up Cloud SDK
+        if: steps.package.outputs.changed == 'true'
+        uses: google-github-actions/setup-gcloud@v2.2.1
+
+      - name: Build and publish
+        if: steps.package.outputs.changed == 'true'
+        run: yarn build-and-publish

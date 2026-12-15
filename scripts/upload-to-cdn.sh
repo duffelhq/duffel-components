@@ -25,6 +25,11 @@ fi
 
 # Check if folder exists
 if gsutil -q stat "$GCP_PREFIX/$VERSION/duffel-ancillaries.js"; then
+  if [ "${SKIP_DUFFEL_ASSETS_PAM:-}" = "1" ]; then
+    echo "Error: Version \`$VERSION\` already exists on the CDN. Refusing to overwrite in CI." >&2
+    exit 1
+  fi
+
   # Confirm with user before overriding
   read -p "Version \`$VERSION\` already exists. Do you want to override it? (\`Y\` to continue) " -n 1 -r
   echo

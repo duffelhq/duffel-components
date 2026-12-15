@@ -8,6 +8,11 @@ workflows:
     '.github/workflows/ci.yml':
         - 'actions/checkout@v7.0.1'
         - 'actions/setup-node@v7.1.0'
+    '.github/workflows/publish.yml':
+        - 'actions/checkout@v7.0.1'
+        - 'actions/setup-node@v7.1.0'
+        - 'google-github-actions/auth@v2.1.13'
+        - 'google-github-actions/setup-gcloud@v2.2.1'
 dependencies:
     'actions/checkout@v7.0.1':
         ref: 'v7.0.1'
@@ -19,3 +24,13 @@ dependencies:
         commit: 'sha1-949feb2413d6458794dcd2491c4babbbce0c15c1'
         owner_id: 44036562
         repo_id: 189476904
+    'google-github-actions/auth@v2.1.13':
+        ref: 'v2.1.13'
+        commit: 'sha1-c200f3691d83b41bf9bbd8638997a462592937ed'
+        owner_id: 71461757
+        repo_id: 407242578
+    'google-github-actions/setup-gcloud@v2.2.1':
+        ref: 'v2.2.1'
+        commit: 'sha1-e427ad8a34f8676edf47cf7d7925499adf3eb74f'
+        owner_id: 71461757
+        repo_id: 219865964
