@@ -53,3 +53,9 @@ This runs the TypeScript server with
 `node --import @oxc-node/core/register example/index.ts`.
 
 The page is served at `http://localhost:3000`.
+
+The server only listens on `127.0.0.1` and rejects requests whose `Host` is not
+`localhost`, `127.0.0.1` or `[::1]`. Because `/create-order` spends from the
+account that owns `DUFFEL_API_TOKEN`, it also requires the
+`x-example-create-order-token` header. The server generates a random value for
+it on every start and embeds it in the page it serves.
