@@ -5,6 +5,7 @@ import type { ExamplePassengers, SeatMaps } from "./types.ts";
 interface RenderIndexHTMLArguments {
   componentScriptURL: string;
   configuredEnvironment: string;
+  createOrderToken: string;
   duffelApiUrl: string;
   offer: Offer;
   passengers: ExamplePassengers;
@@ -16,6 +17,7 @@ interface RenderIndexHTMLArguments {
 export function renderIndexHTML({
   componentScriptURL,
   configuredEnvironment,
+  createOrderToken,
   duffelApiUrl,
   offer,
   passengers,
@@ -39,7 +41,11 @@ export function renderIndexHTML({
     "__TOKEN_PROXY_URL__",
     tokenProxyUrl,
   );
-  const withOffer = withTokenProxyURL.replace(
+  const withCreateOrderToken = withTokenProxyURL.replace(
+    "__CREATE_ORDER_TOKEN__",
+    createOrderToken,
+  );
+  const withOffer = withCreateOrderToken.replace(
     `"__OFFER__"`,
     serialiseForInlineScript(offer),
   );
