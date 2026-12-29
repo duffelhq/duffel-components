@@ -22,7 +22,7 @@
     "alwaysStrict": true,
     "noUnusedParameters": true,
     "noFallthroughCasesInSwitch": true,
-    "moduleResolution": "node",
+    "moduleResolution": "bundler",
     "allowImportingTsExtensions": true,
     "paths": {
       "@components/*": ["./src/components/*"],

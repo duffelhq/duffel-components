@@ -1,36 +1,26 @@
-import { dirname, join } from "path";
+import { createRequire } from "node:module";
+import { dirname } from "node:path";
 import type { StorybookConfig } from "@storybook/react-webpack5";
 import TsconfigPathsPlugin from "tsconfig-paths-webpack-plugin";
+
+// Resolve addon roots through Yarn Plug'n'Play.
+const resolvePackage = (name: string) =>
+  dirname(createRequire(import.meta.url).resolve(name + "/package.json"));
 
 const config: StorybookConfig = {
   stories: ["../src/stories/*.stories.@(js|jsx|ts|tsx)"],
 
   addons: [
-    getAbsolutePath("@storybook/addon-links"),
-    getAbsolutePath("@storybook/addon-essentials"),
-    getAbsolutePath("@storybook/addon-interactions"),
-    getAbsolutePath("@storybook/addon-webpack5-compiler-swc"),
-    "@chromatic-com/storybook",
+    resolvePackage("@storybook/addon-links"),
+    resolvePackage("@storybook/addon-docs"),
+    resolvePackage("@storybook/addon-webpack5-compiler-swc"),
+    resolvePackage("@chromatic-com/storybook"),
   ],
 
   framework: {
     name: "@storybook/react-webpack5",
-    options: {
-      builder: {
-        useSWC: true,
-      },
-    },
+    options: {},
   },
-
-  swc: () => ({
-    jsc: {
-      transform: {
-        react: {
-          runtime: "automatic",
-        },
-      },
-    },
-  }),
 
   docs: {},
 
@@ -53,7 +43,3 @@ const config: StorybookConfig = {
   },
 };
 export default config;
-
-function getAbsolutePath(value: string): any {
-  return dirname(require.resolve(join(value, "package.json")));
-}
