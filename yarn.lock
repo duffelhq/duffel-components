@@ -1938,7 +1938,7 @@ __metadata:
     "@storybook/test": "npm:8.6.18"
     "@storybook/types": "npm:8.6.18"
     "@stripe/react-stripe-js": "npm:7.1.0"
-    "@stripe/stripe-js": "npm:1.54.2"
+    "@stripe/stripe-js": "npm:10.5.1"
     "@testing-library/react": "npm:14.3.1"
     "@types/jest": "npm:30.0.0"
     "@types/lodash": "npm:4.17.28"
@@ -3975,10 +3975,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@stripe/stripe-js@npm:1.54.2":
-  version: 1.54.2
-  resolution: "@stripe/stripe-js@npm:1.54.2"
-  checksum: 10c0/cf6ea20039fde28a0edc5562f08120ea820b1f8b8f2cf8b769aa92c0a4799a85e614f4112d8d790238960d0a3e1a194c76f6d2d941aa91acc8fbbc8920e63f02
+"@stripe/stripe-js@npm:10.5.1":
+  version: 10.5.1
+  resolution: "@stripe/stripe-js@npm:10.5.1"
+  checksum: 10c0/215c881a85b2e8efbb0c4f1fa7c5daa1da0658fb304bbfcfcd017ff9f4b047aee1c433f973e106d83673e8baf473828d31b688fd0035e52215544b510bf3cde3
   languageName: node
   linkType: hard
 
