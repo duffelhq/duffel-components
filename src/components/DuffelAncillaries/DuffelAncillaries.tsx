@@ -169,7 +169,6 @@ export const DuffelAncillaries: React.FC<DuffelAncillariesProps> = (props) => {
       "props.services": props.services,
       "props.passengers.length": (props as any).passengers.length,
       "props.offer_id": (props as any).offer_id,
-      "props.client_key": (props as any).client_key,
       "props.offer?.id": (props as any).offer?.id,
       "props.seat_maps?.[0]?.id": (props as any).seat_maps?.[0]?.id,
     });

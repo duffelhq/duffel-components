@@ -60,7 +60,7 @@ const log = (message: any) => {
   if (shouldLog()) {
     // eslint-disable-next-line
     console.info(MESSAGE_PREFIX, message);
-  } else {
+  } else if (typeof message === "string") {
     Sentry.addBreadcrumb({
       category: "log",
       message,
@@ -109,10 +109,11 @@ function logGroup(
     // eslint-disable-next-line
     console.groupEnd();
   } else {
+    // The logged values can hold passenger details and order payloads,
+    // so only the group name is kept outside of debug mode.
     Sentry.addBreadcrumb({
       category: "log.group",
       message: groupName,
-      data: messagesOrObject,
     });
   }
 }
