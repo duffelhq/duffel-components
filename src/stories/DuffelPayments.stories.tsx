@@ -11,9 +11,20 @@ export default {
 
 type DuffelPaymentsStory = StoryObj<typeof DuffelPayments>;
 
+// Never commit a real token here. To try a real payment locally, create a
+// test-mode payment intent and run Storybook with
+// STORYBOOK_DUFFEL_PAYMENT_INTENT_CLIENT_TOKEN set to its client token.
+const PLACEHOLDER_PAYMENT_INTENT_CLIENT_TOKEN = btoa(
+  JSON.stringify({
+    client_secret: "pi_placeholder_secret_placeholder",
+    publishable_key: "pk_test_placeholder",
+  }),
+);
+
 const defaultProps: DuffelPaymentsProps = {
   paymentIntentClientToken:
-    "eyJjbGllbnRfc2VjcmV0IjoicGlfM0psczlVQWcySmhFeTh2WTBSTm1MU0JkX3NlY3JldF9QUW9yZXNuU3laeWJadGRiejZwNzBCbUdPIiwicHVibGlzaGFibGVfa2V5IjoicGtfdGVzdF9EQUJLY0E2Vzh6OTc0cTdPSWY0YmJ2MVQwMEpwRmMyOUpWIn0=",
+    process.env.STORYBOOK_DUFFEL_PAYMENT_INTENT_CLIENT_TOKEN ||
+    PLACEHOLDER_PAYMENT_INTENT_CLIENT_TOKEN,
   onSuccessfulPayment: () => {}, // eslint-disable-line @typescript-eslint/no-empty-function
   onFailedPayment: () => {}, // eslint-disable-line @typescript-eslint/no-empty-function
 };
