@@ -50,7 +50,9 @@
     "@babel/traverse": "7.29.17",
     "esbuild": "0.28.2",
     "semver": "7.8.6",
-    "uuid": "11.1.1"
+    "uuid": "11.1.1",
+    "ast-types@npm:^0.16.1": "patch:ast-types@npm%3A0.16.1#~/.yarn/patches/ast-types-npm-0.16.1-596f974e68.patch",
+    "@storybook/react@npm:10.6.8": "patch:@storybook/react@npm%3A10.6.8#~/.yarn/patches/@storybook-react-npm-10.6.8-ef91e3dfeb.patch"
   },
   "dependencies": {
     "@duffel/api": "4.27.1",
@@ -76,19 +78,15 @@
     "@babel/preset-env": "7.29.17",
     "@babel/preset-react": "7.29.17",
     "@babel/preset-typescript": "7.29.17",
-    "@chromatic-com/storybook": "1.9.0",
+    "@chromatic-com/storybook": "5.6.2",
     "@oxc-node/core": "^0.1.0",
     "@sentry/cli": "2.58.6",
     "@sentry/esbuild-plugin": "0.7.2",
-    "@storybook/addon-essentials": "8.6.18",
-    "@storybook/addon-interactions": "8.6.18",
-    "@storybook/addon-links": "8.6.18",
-    "@storybook/addon-webpack5-compiler-swc": "4.0.3",
-    "@storybook/blocks": "8.6.19",
-    "@storybook/react": "8.6.18",
-    "@storybook/react-webpack5": "8.6.18",
-    "@storybook/test": "8.6.18",
-    "@storybook/types": "8.6.18",
+    "@storybook/addon-docs": "10.6.8",
+    "@storybook/addon-links": "10.6.8",
+    "@storybook/addon-webpack5-compiler-swc": "4.0.7",
+    "@storybook/react": "patch:@storybook/react@npm%3A10.6.8#~/.yarn/patches/@storybook-react-npm-10.6.8-ef91e3dfeb.patch",
+    "@storybook/react-webpack5": "10.6.8",
     "@testing-library/react": "14.3.1",
     "@types/jest": "30.0.0",
     "@types/lodash": "4.17.28",
@@ -120,12 +118,12 @@
     "puppeteer": "25.19.0",
     "react": "19.2.5",
     "react-dom": "19.2.5",
-    "storybook": "8.6.19",
+    "storybook": "10.6.8",
     "ts-node": "10.9.2",
     "tsconfig-paths-webpack-plugin": "4.0.1",
-    "typescript": "5.2.2"
+    "typescript": "5.4.5"
   },
-  "packageManager": "yarn@4.5.3",
+  "packageManager": "yarn@4.12.0",
   "engines": {
     "node": ">=20.19.0"
   }
