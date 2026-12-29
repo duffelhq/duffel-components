@@ -18,7 +18,7 @@ export async function fetchFromDuffelAPI(
 ) {
   logGroup("Making request to the Duffel API", { path, method });
   const fullUrl = `${DUFFEL_API_URL}/ancillaries-component/${path}`;
-  let response: Response | null = null;
+  let response: Response;
   try {
     response = await fetch(fullUrl, {
       method,

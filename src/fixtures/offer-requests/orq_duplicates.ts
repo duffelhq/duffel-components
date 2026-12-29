@@ -1,7 +1,6 @@
 import { NGSShelf } from "@components/DuffelNGSView/lib";
 import { OfferSlice } from "@duffel/api/types";
 
-// eslint-disable-next-line @typescript-eslint/no-var-requires
 const offerRequest = require("./orq_0000Ab7taNqbK8y5YqW6Zk.json");
 const offer = offerRequest.offers[0];
 

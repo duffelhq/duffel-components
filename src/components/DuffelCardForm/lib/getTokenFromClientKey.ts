@@ -12,7 +12,7 @@ export function getTokenFromClientKey(clientKey: string): string {
   try {
     const payload = JSON.parse(atob(payloadString));
     return payload.token;
-  } catch (error) {
+  } catch {
     throw new Error(
       "Invalid clientKey attribute in DuffelCardForm. It was not possible to read the payload.",
     );

@@ -27,6 +27,7 @@ export const RadioButton: React.FC<RadioButtonProps> = ({
       <label
         className="radio__container"
         htmlFor={inputId}
+        aria-label={value}
         aria-checked={checked}
         data-testid={value}
       >

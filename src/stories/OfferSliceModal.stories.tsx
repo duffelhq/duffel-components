@@ -3,7 +3,7 @@ import { Airport, City, Offer, OfferSliceSegment } from "@duffel/api/types";
 import type { Meta } from "@storybook/react";
 
 // Use a require because the fixture is not a module.
-/* eslint-disable @typescript-eslint/no-var-requires */
+
 const MOCK_OFFER: Offer = require("../fixtures/offers/off_1.json");
 const MOCK_SLICE = MOCK_OFFER.slices[0];
 const MOCK_SEGMENTS = MOCK_SLICE.segments;

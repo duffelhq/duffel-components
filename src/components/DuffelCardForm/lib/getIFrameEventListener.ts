@@ -114,7 +114,6 @@ export function getIFrameEventListener(
         return;
 
       default:
-        // eslint-disable-next-line
         console.log(`Unknown event type: ${eventType}`);
         return;
     }

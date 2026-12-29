@@ -10,7 +10,6 @@ const DUFFEL_API_TOKEN = process.env.DUFFEL_API_TOKEN || "";
 const DUFFEL_API_URL = process.env.DUFFEL_API_URL || "";
 const VERBOSE = process.env.VERBOSE === "true";
 
-// eslint-disable-next-line
 const log = console.log;
 
 if (DUFFEL_API_URL.includes("localhost"))
@@ -191,7 +190,6 @@ const main = async () => {
     log(`  ↳ /src/fixtures/offer/${firstOffer.id}.json`);
     log(`  ↳ /src/fixtures/seat-maps/${firstOffer.id}.json\n`);
   } catch (err) {
-    // eslint-disable-next-line
     console.error(err);
     process.exit(1);
   }

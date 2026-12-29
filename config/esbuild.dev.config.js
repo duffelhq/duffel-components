@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-var-requires */
 const esbuild = require("esbuild");
 const dotenv = require("dotenv");
 dotenv.config({ path: ".env.local" });
@@ -42,6 +41,5 @@ const COMPONENT_CDN = `https://localhost:${PORT}`;
   });
   await esbuildContext.watch();
 
-  // eslint-disable-next-line
   console.log(`\n🐄 Serving component on https://${host}:${port}`);
 })();

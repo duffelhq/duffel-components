@@ -25,7 +25,7 @@ export const moneyStringFormatter = (
           : numberFormatted;
 
       return signFormatted;
-    } catch (error) {
+    } catch {
       // If the currency is not supported by the browser, we return the value with the currency code.
       // This allows us to support made-up currencies, like "1000 Duffel Points"
       return `${value} ${currency}`;

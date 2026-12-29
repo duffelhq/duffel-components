@@ -2,7 +2,6 @@ import { Color } from "@lib/colors";
 import { log } from "@lib/logging";
 import * as React from "react";
 
-/* eslint-disable react/no-unknown-property */
 /* eslint sort-keys: "error" */
 export const ICON_MAP = {
   accessible: (
@@ -253,7 +252,6 @@ export const ICON_MAP = {
     <path d="M2.83333 9.50005L4.49999 11.1667C8.64166 7.02505 15.3583 7.02505 19.5 11.1667L21.1667 9.50005C16.1083 4.44172 7.89999 4.44172 2.83333 9.50005ZM9.49999 16.1667L12 18.6667L14.5 16.1667C13.125 14.7834 10.8833 14.7834 9.49999 16.1667ZM6.16666 12.8334L7.83333 14.5C10.1333 12.2 13.8667 12.2 16.1667 14.5L17.8333 12.8334C14.6167 9.61672 9.39166 9.61672 6.16666 12.8334Z" />
   ),
 };
-/* eslint-enable */
 
 export type IconName = keyof typeof ICON_MAP;
 
@@ -294,7 +292,7 @@ export const Icon: React.FunctionComponent<IconProps> = ({
     data-testid={name}
     style={{
       display: "block",
-      fill: `var(${color})` || "currentColor",
+      fill: color ? `var(${color})` : "currentColor",
       ...style,
     }}
   >

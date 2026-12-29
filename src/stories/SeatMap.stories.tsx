@@ -2,9 +2,8 @@ import { SeatMap } from "@components/DuffelAncillaries/seats/SeatMap";
 import { SeatMap as SeatMapType } from "@duffel/api/types";
 import type { Meta } from "@storybook/react";
 
-// eslint-disable-next-line @typescript-eslint/no-var-requires
 const SEAT_MAP_FIXTURE: SeatMapType = require("../fixtures/seat-maps/seat_map_with_restricted_seat_general.json");
-// eslint-disable-next-line @typescript-eslint/no-var-requires
+
 const SEAT_MAP_FIXTURE_QANTAS: SeatMapType = require("../fixtures/seat-maps/seat_map_qantas.json");
 
 export default {

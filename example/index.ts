@@ -22,5 +22,4 @@ const requestListener = createRequestListener({
 
 http.createServer(requestListener).listen(PORT);
 
-// eslint-disable-next-line
 console.log(`\nServing example on http://localhost:${PORT}`);

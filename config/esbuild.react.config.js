@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-var-requires */
 const esbuild = require("esbuild");
 const dotenv = require("dotenv");
 const { sentryEsbuildPlugin } = require("@sentry/esbuild-plugin");
