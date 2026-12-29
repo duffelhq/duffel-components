@@ -115,6 +115,7 @@
           method: "POST",
           headers: {
             "Content-Type": "application/json",
+            "x-example-create-order-token": "__CREATE_ORDER_TOKEN__",
           },
           body: JSON.stringify({ data: event.detail.data }),
         })

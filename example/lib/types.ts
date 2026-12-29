@@ -13,6 +13,7 @@ export interface ExampleEnvironment {
 export type DuffelHeaders = Record<string, string>;
 
 export interface ServerContext {
+  createOrderToken: string;
   duffelHeaders: DuffelHeaders;
   environment: ExampleEnvironment;
 }

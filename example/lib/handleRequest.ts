@@ -1,6 +1,7 @@
 import http, { type IncomingMessage, type ServerResponse } from "http";
 import { handleCreateOrderRoute } from "./handleCreateOrderRoute.ts";
 import { handleIndexRoute } from "./handleIndexRoute.ts";
+import { isLoopbackHost } from "./isLoopbackHost.ts";
 import type { ServerContext } from "./types.ts";
 
 export async function handleRequest(
@@ -8,6 +9,12 @@ export async function handleRequest(
   request: IncomingMessage,
   response: ServerResponse,
 ): Promise<void> {
+  if (!isLoopbackHost(request.headers.host)) {
+    response.writeHead(403);
+    response.end(http.STATUS_CODES[403]);
+    return;
+  }
+
   const requestPath = request.url?.split("?")[0];
 
   if (requestPath === "/") {

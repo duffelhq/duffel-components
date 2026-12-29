@@ -37,6 +37,7 @@ export async function handleIndexRoute(
   });
   const html = renderIndexHTML({
     componentScriptURL: getComponentScriptURL(context.environment),
+    createOrderToken: context.createOrderToken,
     configuredEnvironment: getConfiguredEnvironment(context.environment),
     duffelApiUrl: context.environment.duffelApiUrl,
     offer,
