@@ -55,9 +55,9 @@ export interface SaveCardData extends CommonCardData {
   unavailable_at: null;
 }
 
-export interface SaveCardError extends CardActionError {}
+export type SaveCardError = CardActionError;
 
-export interface CreateCardForTemporaryUseError extends CardActionError {}
+export type CreateCardForTemporaryUseError = CardActionError;
 
 /**
  * An object where each key value pair is a style to be applied.

@@ -74,7 +74,7 @@ const CardPaymentComponent: React.FC<DuffelPaymentsProps> = ({
         } else {
           setIsInvalid(false);
         }
-        complete ? setIsComplete(true) : setIsComplete(false);
+        setIsComplete(complete);
       });
     }
   }, [cardElement]);
@@ -173,7 +173,7 @@ export const DuffelPayments: React.FC<DuffelPaymentsProps> = (props) => {
     parsedDuffelPaymentIntentClientToken = JSON.parse(
       decodedDuffelPaymentIntentClientToken,
     );
-  } catch (error) {
+  } catch {
     throw new Error("Invalid Duffel payment intent client token provided");
   }
 

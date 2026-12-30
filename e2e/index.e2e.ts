@@ -24,11 +24,9 @@ export default (async function main() {
 
     await testDuffelAncillariesComponentIntegration(page);
   } catch (error) {
-    // eslint-disable-next-line
     console.error(error);
     process.exit(1);
   } finally {
-    // eslint-disable-next-line
     console.log("Test completed with no issues.");
     if (browser) await browser.close();
   }

@@ -1,9 +1,7 @@
 import { OfferAvailableServiceBaggage } from "@duffel/api/types";
 import { formatAvailableServices } from "../../lib/formatAvailableServices";
 
-/* eslint-disable @typescript-eslint/no-var-requires */
 const offer = require("../../fixtures/offers/off_1.json");
-/* eslint-enable @typescript-eslint/no-var-requires */
 
 describe("formatAvailableServices", () => {
   it("should return the offer unchanged if no formatters are passed in", () => {

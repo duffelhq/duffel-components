@@ -17,5 +17,4 @@ const duffelHeaders = getDuffelHeaders(environment.duffelApiToken);
 
 await startExampleServer({ duffelHeaders, environment, port: PORT });
 
-// eslint-disable-next-line
 console.log(`\nServing example on http://localhost:${PORT}`);

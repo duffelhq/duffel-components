@@ -51,19 +51,6 @@ export const DuffelCardForm = React.forwardRef<
       );
     }
 
-    // Post message with ref functions
-    React.useImperativeHandle(
-      ref,
-      () => {
-        return {
-          saveCard: () => postMessageToSaveCard(iFrameReference, iFrameURL),
-          createCardForTemporaryUse: () =>
-            postMessageToCreateCardForTemporaryUse(iFrameReference, iFrameURL),
-        };
-      },
-      [],
-    );
-
     const intentsToUseSavedCard = intent === "to-use-saved-card";
     const defaultIframeHeight = DEFAULT_IFRAME_HEIGHTS[intent];
 
@@ -80,6 +67,19 @@ export const DuffelCardForm = React.forwardRef<
       intent,
       clientKey,
       savedCardData,
+    );
+
+    // Post message with ref functions
+    React.useImperativeHandle(
+      ref,
+      () => {
+        return {
+          saveCard: () => postMessageToSaveCard(iFrameReference, iFrameURL),
+          createCardForTemporaryUse: () =>
+            postMessageToCreateCardForTemporaryUse(iFrameReference, iFrameURL),
+        };
+      },
+      [iFrameURL],
     );
 
     // Register event listeners to the window to listen to messages from the iframe.

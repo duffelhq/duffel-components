@@ -2,9 +2,7 @@ import { SeatMapCabinRowSectionElementSeat } from "@duffel/api/types";
 import { formatSeatMaps } from "../../lib/formatSeatMaps";
 import { getFirstSeatElementMatchingCriteria } from "../../lib/getFirstSeatElementMatchingCriteria";
 
-/* eslint-disable @typescript-eslint/no-var-requires */
 const seatMaps = require("../../fixtures/seat-maps/off_1.json");
-/* eslint-enable @typescript-eslint/no-var-requires */
 
 describe("formatSeatMaps", () => {
   it("should return the seat maps unchanged if no formatter is passed in", () => {

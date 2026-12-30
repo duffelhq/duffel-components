@@ -8,10 +8,8 @@ import {
 } from "../../types/DuffelAncillariesProps";
 import { Offer, SeatMap } from "@duffel/api/types";
 
-/* eslint-disable @typescript-eslint/no-var-requires */
 const MOCK_OFFER: Offer = require("../../fixtures/offers/off_1.json");
 const MOCK_SEAT_MAPS: SeatMap[] = require("../../fixtures/seat-maps/off_1.json");
-/* eslint-enable @typescript-eslint/no-var-requires */
 
 const defaultProps: Omit<
   DuffelAncillariesPropsWithOffersAndSeatMaps,

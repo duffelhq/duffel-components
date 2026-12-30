@@ -2,9 +2,7 @@ import { render, screen } from "@testing-library/react";
 import { StaysAccommodation } from "@duffel/api/types";
 import { StaysSummary } from "../../components/Stays/StaysSummary";
 
-/* eslint-disable @typescript-eslint/no-var-requires */
 const accommodation: StaysAccommodation = require("../../fixtures/accommodation/acc_0000AWr2VsUNIF1Vl91xg0.json");
-/* eslint-enable @typescript-eslint/no-var-requires */
 
 describe("StaysSummary", () => {
   test("shows years for check-in and check-out dates", () => {

@@ -38,7 +38,6 @@ const shouldLog = () => localStorage.getItem(LOCAL_STORAGE_KEY) === "true";
 const initializeLogger = (debugMode: boolean): void => {
   storeLoggerState(debugMode);
   if (debugMode && !LOG_INITIALISED) {
-    // eslint-disable-next-line
     console.info(
       MESSAGE_PREFIX,
       `\n\nDebug mode is enabled. Information about your setup will be printed to the console.
@@ -58,7 +57,6 @@ const initializeLogger = (debugMode: boolean): void => {
  */
 const log = (message: any) => {
   if (shouldLog()) {
-    // eslint-disable-next-line
     console.info(MESSAGE_PREFIX, message);
   } else if (typeof message === "string") {
     Sentry.addBreadcrumb({
@@ -88,7 +86,7 @@ function logGroup(
   groupName: string,
   messagesOrObject: any[] | { [key: string]: any },
 ): void {
-  let transformedMessagesOrObject = [];
+  let transformedMessagesOrObject;
   if (Array.isArray(messagesOrObject)) {
     transformedMessagesOrObject = messagesOrObject;
   } else {
@@ -98,15 +96,12 @@ function logGroup(
   }
 
   if (shouldLog()) {
-    // eslint-disable-next-line
     console.groupCollapsed(MESSAGE_PREFIX, groupName);
 
     transformedMessagesOrObject.forEach((message) => {
-      // eslint-disable-next-line
       console.info(message);
     });
 
-    // eslint-disable-next-line
     console.groupEnd();
   } else {
     // The logged values can hold passenger details and order payloads,

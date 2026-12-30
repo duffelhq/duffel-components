@@ -5,9 +5,7 @@ import {
 } from "@components/Stays/StaysAmenities";
 import { StaysAccommodation } from "@duffel/api/types";
 
-/* eslint-disable @typescript-eslint/no-var-requires */
 const accommodation: StaysAccommodation = require("../fixtures/accommodation/acc_0000AWr2VsUNIF1Vl91xg0.json");
-/* eslint-enable @typescript-eslint/no-var-requires */
 
 export default {
   title: "StaysAmenities",
