@@ -22,6 +22,12 @@ bash ./scripts/request-duffel-assets-pam-grant.sh --justification "Upload @duffe
 
 Set `SKIP_DUFFEL_ASSETS_PAM=1` only when a service account (for example CI) already has bucket access.
 
+### CI publish
+
+When a push to `main` changes `package.json`, the **Publish** workflow runs after **CI** succeeds. It calls `yarn build-and-publish` with `SKIP_DUFFEL_ASSETS_PAM=1`, uploads to `gs://duffel-assets/components/<version>/` without requesting PAM, and publishes to npm only after the upload succeeds. If that version already exists on the CDN, CI fails instead of prompting to overwrite.
+
+The job needs the release build env from `.env.build` (`SENTRY_AUTH_TOKEN`, `DUFFEL_API_URL`, and `COMPONENT_CDN`, with the same defaults as below), npm publish credentials (`NPM_TOKEN`), and GCP credentials for `duffel-bot` (`GCP_WORKLOAD_IDENTITY_PROVIDER` and `GCP_SERVICE_ACCOUNT`).
+
 ### Setup environment
 
 Make sure you have an up-to-date version of `.env.build`:
